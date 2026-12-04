@@ -1,0 +1,4 @@
+# Keep repository and checkout bytes identical on every platform: these are
+# plain JS/JSON/YAML/SVG sources and a consumer's git autocrlf setting must not
+# change what the plugin loads.
+* text=auto eol=lf
