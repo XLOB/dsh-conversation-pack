@@ -23,27 +23,33 @@ DeepSeek Harness 的对话日志存在本机（`sessionPersistence`）。本插�
 
 ## 安装
 
-任何一个 DSH 应用都可以直接从 GitHub 装，不需要 npm 发布：
+三种装法，装的是同一份代码。
+
+**1. 离线 tarball（推荐给内网 / 断网机器）**
+
+`npm pack` 产出的 `*.tgz` 自带全部运行时文件，pnpm 解包即用，不联网、不拉 git、没有依赖：
+
+```text
+plugin_manager action=install_bundle target=<绝对路径>/local-dsh-conversation-pack-1.0.0.tgz
+```
+
+**2. 从 GitHub 直装**
 
 ```text
 plugin_manager action=install_bundle target=github:XLOB/dsh-conversation-pack
 ```
 
-也可以写成完整地址：
+也可以锁定 tag（可复现）：`target=github:XLOB/dsh-conversation-pack#v1.0.0`，或写完整地址 `target=https://github.com/XLOB/dsh-conversation-pack`。
 
-```text
-plugin_manager action=install_bundle target=https://github.com/XLOB/dsh-conversation-pack
-```
-
-从本地目录安装（开发时）：
+**3. 从本地目录装（开发时）**
 
 ```text
 plugin_manager action=install_bundle target=<绝对路径>/conversation-pack
 ```
 
-装完在 设置 → 对话迁移包；或直接对助手说「把这段对话打包」。包名里的 `@local/` 只是作用域约定，git 安装时 pnpm 直接按仓库取包，与 npm registry 无关。
+装完在 设置 → 对话迁移包；或直接对助手说「把这段对话打包」。包名里的 `@local/` 只是作用域约定，安装时按 tarball / git 取包，与 npm registry 无关。
 
-> 若目标机器也改了 hosts / 无法解析 GitHub，请先恢复 `github.com`、`api.github.com`、`codeload.github.com` 的正常解析，否则 pnpm 拉不到仓库。
+> 若目标机器也改了 hosts / 无法解析 GitHub，走第 1 种装法即可完全绕开网络。
 
 ## 包格式（v1）
 
