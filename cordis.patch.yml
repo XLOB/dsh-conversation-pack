@@ -1,0 +1,3 @@
+- insert:
+    - id: conversation-pack
+      name: '@local/dsh-conversation-pack'

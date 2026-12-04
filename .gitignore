@@ -1,0 +1,6 @@
+node_modules/
+*.log
+
+# Local conversation packs carry full session logs; never commit them.
+conversation-packs/
+*.dshpack.json

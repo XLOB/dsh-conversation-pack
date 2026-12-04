@@ -1,0 +1,46 @@
+{
+  "name": "@local/dsh-conversation-pack",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Package a conversation into a portable pack file and import it on another device to continue or branch it.",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "bundle",
+    "conversation",
+    "session",
+    "export",
+    "import",
+    "migration"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XLOB/dsh-conversation-pack.git"
+  },
+  "homepage": "https://github.com/XLOB/dsh-conversation-pack#readme",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-settings"]
+    }
+  }
+}
